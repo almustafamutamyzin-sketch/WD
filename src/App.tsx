@@ -19,6 +19,7 @@ import { AudioUploader } from './components/AudioUploader';
 import { SnapshotModal } from './components/SnapshotModal';
 import { anthemEngine } from './services/audioSynth';
 import { AnthemStudyGuide } from './components/AnthemStudyGuide';
+import { ParentFormSection } from './components/ParentFormSection';
 import { VIDEO_SCENES, ANTHEM_LYRICS, VideoScene, LyricLine } from './data/anthemData';
 
 export default function App() {
@@ -102,6 +103,13 @@ export default function App() {
                 {singAlongMode ? 'النمط السينمائي' : 'نمط الإنشاد والغناء'}
               </span>
             </button>
+
+            <a
+              href="#parents-form-section"
+              className="hidden md:inline-flex px-3 py-1.5 rounded-xl text-xs font-bold items-center gap-1.5 border border-amber-500/40 bg-amber-500/10 text-amber-200 hover:bg-amber-500/20 transition-all"
+            >
+              📝 استمارة أولياء الأمور
+            </a>
 
             <button
               onClick={handleTogglePlay}
@@ -212,7 +220,7 @@ export default function App() {
         </div>
 
         {/* Navigation Section Tabs */}
-        <div className="flex items-center justify-center gap-2 sm:gap-4 p-1.5 bg-slate-900/90 rounded-2xl border border-rose-900/40 max-w-2xl mx-auto shadow-lg">
+        <div className="flex items-center justify-center gap-2 sm:gap-4 p-1.5 bg-slate-900/90 rounded-2xl border border-rose-900/40 max-w-3xl mx-auto shadow-lg">
           <a
             href="#video-section"
             className="flex-1 py-2.5 px-3 rounded-xl text-center text-xs sm:text-sm font-bold bg-rose-900/80 hover:bg-rose-800 text-white transition-all shadow border border-rose-500/40"
@@ -230,6 +238,12 @@ export default function App() {
             className="flex-1 py-2.5 px-3 rounded-xl text-center text-xs sm:text-sm font-bold bg-slate-800/80 hover:bg-slate-700 text-slate-200 transition-all border border-slate-700"
           >
             🎓 الزي وهوية المدرسة
+          </a>
+          <a
+            href="#parents-form-section"
+            className="flex-1 py-2.5 px-3 rounded-xl text-center text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-rose-950 transition-all shadow border border-amber-300/60"
+          >
+            📝 استمارة أولياء الأمور
           </a>
         </div>
 
@@ -262,6 +276,9 @@ export default function App() {
         <div id="uniform-section">
           <UniformCard />
         </div>
+
+        {/* Row 4b: Parents form (Google Forms embed) */}
+        <ParentFormSection />
 
         {/* Row 5: Audio Source & MP3 Uploader / Accompaniment Synth */}
         <AudioUploader
